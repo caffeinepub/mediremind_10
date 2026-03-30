@@ -7,12 +7,12 @@ import Array "mo:core/Array";
 import Principal "mo:core/Principal";
 import AccessControl "authorization/access-control";
 import Runtime "mo:core/Runtime";
-import Migration "migration";
+
 import Order "mo:core/Order";
 import MixinAuthorization "authorization/MixinAuthorization";
 import Text "mo:core/Text";
 
-(with migration = Migration.run)
+
 actor {
   // Initialize access control
   let accessControlState = AccessControl.initState();
