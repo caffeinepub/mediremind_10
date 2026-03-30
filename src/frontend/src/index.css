@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Teal health theme */
+    --background: 0.975 0.005 200;
+    --foreground: 0.18 0.02 215;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 215;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 215;
+    /* Primary: #0B78B5 teal-blue */
+    --primary: 0.526 0.127 238;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.93 0.03 200;
+    --secondary-foreground: 0.526 0.127 238;
+    --muted: 0.94 0.01 210;
+    --muted-foreground: 0.52 0.04 215;
+    --accent: 0.93 0.04 198;
+    --accent-foreground: 0.3 0.08 210;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.02 210;
+    --input: 0.92 0.015 210;
+    --ring: 0.526 0.127 238;
+    --success: 0.734 0.168 145;
+    --warning: 0.779 0.156 74;
+    --chart-1: 0.734 0.168 145;
+    --chart-2: 0.526 0.127 238;
+    --chart-3: 0.779 0.156 74;
+    --chart-4: 0.577 0.245 27.325;
+    --chart-5: 0.685 0.103 199;
+    --sidebar: 0.975 0.005 200;
+    --sidebar-foreground: 0.18 0.02 215;
+    --sidebar-primary: 0.526 0.127 238;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.93 0.03 200;
+    --sidebar-accent-foreground: 0.526 0.127 238;
+    --sidebar-border: 0.88 0.02 210;
+    --sidebar-ring: 0.526 0.127 238;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
