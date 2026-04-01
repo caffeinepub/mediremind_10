@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -6,43 +6,48 @@
 
 @layer base {
   :root {
-    --radius: 0.75rem;
-    /* Teal health theme */
-    --background: 0.975 0.005 200;
-    --foreground: 0.18 0.02 215;
-    --card: 1 0 0;
-    --card-foreground: 0.18 0.02 215;
-    --popover: 1 0 0;
-    --popover-foreground: 0.18 0.02 215;
-    /* Primary: #0B78B5 teal-blue */
-    --primary: 0.526 0.127 238;
-    --primary-foreground: 0.99 0 0;
-    --secondary: 0.93 0.03 200;
-    --secondary-foreground: 0.526 0.127 238;
-    --muted: 0.94 0.01 210;
-    --muted-foreground: 0.52 0.04 215;
-    --accent: 0.93 0.04 198;
-    --accent-foreground: 0.3 0.08 210;
+    --radius: 1rem;
+    /* Navy + Teal medical theme — light mode */
+    /* Navy #0B3E8C → oklch(0.29 0.13 264) */
+    /* Teal #18B7AE → oklch(0.66 0.12 187) */
+    /* Bg   #F3F7FB → oklch(0.97 0.01 222) */
+    /* Card #FFFFFF → oklch(1.0 0 0)        */
+    /* Text #163A5A → oklch(0.25 0.07 242)  */
+    /* Muted #7B8FA3 → oklch(0.60 0.04 226) */
+    --background: 0.97 0.01 222;
+    --foreground: 0.25 0.07 242;
+    --card: 1.0 0 0;
+    --card-foreground: 0.25 0.07 242;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.25 0.07 242;
+    --primary: 0.29 0.13 264;
+    --primary-foreground: 1.0 0 0;
+    --secondary: 0.95 0.02 222;
+    --secondary-foreground: 0.29 0.13 264;
+    --muted: 0.94 0.015 222;
+    --muted-foreground: 0.6 0.04 226;
+    --accent: 0.66 0.12 187;
+    --accent-foreground: 1.0 0 0;
     --destructive: 0.577 0.245 27.325;
-    --destructive-foreground: 0.985 0 0;
-    --border: 0.88 0.02 210;
-    --input: 0.92 0.015 210;
-    --ring: 0.526 0.127 238;
-    --success: 0.734 0.168 145;
-    --warning: 0.779 0.156 74;
-    --chart-1: 0.734 0.168 145;
-    --chart-2: 0.526 0.127 238;
-    --chart-3: 0.779 0.156 74;
-    --chart-4: 0.577 0.245 27.325;
-    --chart-5: 0.685 0.103 199;
-    --sidebar: 0.975 0.005 200;
-    --sidebar-foreground: 0.18 0.02 215;
-    --sidebar-primary: 0.526 0.127 238;
-    --sidebar-primary-foreground: 0.99 0 0;
-    --sidebar-accent: 0.93 0.03 200;
-    --sidebar-accent-foreground: 0.526 0.127 238;
-    --sidebar-border: 0.88 0.02 210;
-    --sidebar-ring: 0.526 0.127 238;
+    --destructive-foreground: 1.0 0 0;
+    --border: 0.9 0.02 222;
+    --input: 0.92 0.02 222;
+    --ring: 0.29 0.13 264;
+    --success: 0.65 0.15 145;
+    --warning: 0.75 0.14 78;
+    --chart-1: 0.29 0.13 264;
+    --chart-2: 0.66 0.12 187;
+    --chart-3: 0.75 0.14 78;
+    --chart-4: 0.6 0.1 220;
+    --chart-5: 0.65 0.15 145;
+    --sidebar: 0.29 0.13 264;
+    --sidebar-foreground: 1.0 0 0;
+    --sidebar-primary: 0.66 0.12 187;
+    --sidebar-primary-foreground: 1.0 0 0;
+    --sidebar-accent: 0.22 0.1 264;
+    --sidebar-accent-foreground: 1.0 0 0;
+    --sidebar-border: 0.22 0.1 264;
+    --sidebar-ring: 0.66 0.12 187;
   }
 
   * {
@@ -50,6 +55,66 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Poppins", system-ui, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Poppins", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.94 0.01 222);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.8 0.04 226);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.6 0.04 226);
+  }
+}
+
+@layer utilities {
+  .navy-header {
+    background: linear-gradient(
+      135deg,
+      oklch(0.29 0.13 264) 0%,
+      oklch(0.24 0.11 260) 100%
+    );
+    color: white;
+  }
+
+  .teal-pill-btn {
+    background: oklch(0.66 0.12 187);
+    color: white;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .teal-pill-btn:hover {
+    background: oklch(0.59 0.13 187);
+  }
+
+  .card-shadow {
+    box-shadow: 0 2px 12px oklch(0.25 0.07 242 / 0.08), 0 1px 3px
+      oklch(0.25 0.07 242 / 0.05);
+  }
+
+  .card-shadow-md {
+    box-shadow: 0 4px 24px oklch(0.25 0.07 242 / 0.1), 0 1px 3px
+      oklch(0.25 0.07 242 / 0.06);
   }
 }

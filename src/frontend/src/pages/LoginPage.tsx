@@ -2,10 +2,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BarChart3, Bell, Eye, EyeOff, Loader2, Shield } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { BarChart3, Bell, Eye, EyeOff, Shield } from "lucide-react";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { useInternetIdentity } from "../hooks/useInternetIdentity";
+import { useAuth } from "../hooks/useAuth";
 
 const FLOATING_ICONS = [
   { emoji: "💊", delay: 0, x: "10%", y: "20%" },
@@ -17,8 +18,44 @@ const FLOATING_ICONS = [
 ];
 
 export default function LoginPage() {
-  const { login, isLoggingIn, isInitializing } = useInternetIdentity();
+  const auth = useAuth();
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+
+  // Login tab state
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+
+  // Signup tab state
+  const [signupName, setSignupName] = useState("");
+  const [signupUsername, setSignupUsername] = useState("");
+  const [signupPassword, setSignupPassword] = useState("");
+  const [signupConfirm, setSignupConfirm] = useState("");
+  const [signupError, setSignupError] = useState("");
+
+  function handleLogin() {
+    if (!loginUsername.trim() || !loginPassword.trim()) {
+      setLoginError("Please enter username and password");
+      return;
+    }
+    const ok = auth.login(loginUsername, loginPassword);
+    if (ok) navigate({ to: "/dashboard" });
+  }
+
+  function handleSignup() {
+    const user = signupUsername.trim() || signupName.trim();
+    if (!user || !signupPassword.trim()) {
+      setSignupError("Please fill in all fields");
+      return;
+    }
+    if (signupPassword !== signupConfirm) {
+      setSignupError("Passwords do not match");
+      return;
+    }
+    const ok = auth.login(user, signupPassword);
+    if (ok) navigate({ to: "/dashboard" });
+  }
 
   return (
     <div
@@ -156,7 +193,13 @@ export default function LoginPage() {
                       <Input
                         id="login-username"
                         placeholder="Enter your username"
+                        value={loginUsername}
+                        onChange={(e) => {
+                          setLoginUsername(e.target.value);
+                          setLoginError("");
+                        }}
                         data-ocid="login.input"
+                        onKeyDown={(e) => e.key === "Enter" && handleLogin()}
                       />
                     </div>
                     <div className="space-y-2">
@@ -166,8 +209,14 @@ export default function LoginPage() {
                           id="login-password"
                           type={showPassword ? "text" : "password"}
                           placeholder="Enter your password"
+                          value={loginPassword}
+                          onChange={(e) => {
+                            setLoginPassword(e.target.value);
+                            setLoginError("");
+                          }}
                           data-ocid="login.input"
                           className="pr-10"
+                          onKeyDown={(e) => e.key === "Enter" && handleLogin()}
                         />
                         <button
                           type="button"
@@ -200,24 +249,21 @@ export default function LoginPage() {
                         Forgot password?
                       </button>
                     </div>
-                    <div className="pt-2 space-y-3">
-                      <p className="text-center text-sm text-muted-foreground">
-                        Connect with your Internet Identity to continue
+                    {loginError && (
+                      <p
+                        className="text-sm text-red-500"
+                        data-ocid="login.error_state"
+                      >
+                        {loginError}
                       </p>
+                    )}
+                    <div className="pt-2">
                       <Button
                         className="w-full font-semibold uppercase tracking-wide"
-                        onClick={login}
-                        disabled={isLoggingIn || isInitializing}
+                        onClick={handleLogin}
                         data-ocid="login.primary_button"
                       >
-                        {isLoggingIn ? (
-                          <>
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            Connecting...
-                          </>
-                        ) : (
-                          "LOG IN"
-                        )}
+                        LOG IN
                       </Button>
                     </div>
                   </TabsContent>
@@ -228,6 +274,11 @@ export default function LoginPage() {
                       <Input
                         id="signup-name"
                         placeholder="Your full name"
+                        value={signupName}
+                        onChange={(e) => {
+                          setSignupName(e.target.value);
+                          setSignupError("");
+                        }}
                         data-ocid="signup.input"
                       />
                     </div>
@@ -236,6 +287,11 @@ export default function LoginPage() {
                       <Input
                         id="signup-username"
                         placeholder="Choose a username"
+                        value={signupUsername}
+                        onChange={(e) => {
+                          setSignupUsername(e.target.value);
+                          setSignupError("");
+                        }}
                         data-ocid="signup.input"
                       />
                     </div>
@@ -245,6 +301,11 @@ export default function LoginPage() {
                         id="signup-password"
                         type="password"
                         placeholder="Create a password"
+                        value={signupPassword}
+                        onChange={(e) => {
+                          setSignupPassword(e.target.value);
+                          setSignupError("");
+                        }}
                         data-ocid="signup.input"
                       />
                     </div>
@@ -254,27 +315,29 @@ export default function LoginPage() {
                         id="signup-confirm"
                         type="password"
                         placeholder="Repeat your password"
+                        value={signupConfirm}
+                        onChange={(e) => {
+                          setSignupConfirm(e.target.value);
+                          setSignupError("");
+                        }}
                         data-ocid="signup.input"
                       />
                     </div>
-                    <div className="pt-2 space-y-3">
-                      <p className="text-center text-sm text-muted-foreground">
-                        Sign up is handled via Internet Identity
+                    {signupError && (
+                      <p
+                        className="text-sm text-red-500"
+                        data-ocid="signup.error_state"
+                      >
+                        {signupError}
                       </p>
+                    )}
+                    <div className="pt-2">
                       <Button
                         className="w-full font-semibold uppercase tracking-wide"
-                        onClick={login}
-                        disabled={isLoggingIn || isInitializing}
+                        onClick={handleSignup}
                         data-ocid="signup.primary_button"
                       >
-                        {isLoggingIn ? (
-                          <>
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            Connecting...
-                          </>
-                        ) : (
-                          "CREATE ACCOUNT"
-                        )}
+                        CREATE ACCOUNT
                       </Button>
                     </div>
                   </TabsContent>

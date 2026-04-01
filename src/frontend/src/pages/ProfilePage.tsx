@@ -8,11 +8,9 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import AppFooter from "../components/AppFooter";
 import AppHeader from "../components/AppHeader";
-import { useInternetIdentity } from "../hooks/useInternetIdentity";
 import { useSaveProfile, useUserProfile } from "../hooks/useQueries";
 
 export default function ProfilePage() {
-  const { identity } = useInternetIdentity();
   const { data: profile } = useUserProfile();
   const saveProfile = useSaveProfile();
   const [displayName, setDisplayName] = useState("");
@@ -32,7 +30,7 @@ export default function ProfilePage() {
     }
   }
 
-  const principal = identity?.getPrincipal().toString() ?? "";
+  const localUsername = localStorage.getItem("username") || "Local User";
   const initials = displayName ? displayName.slice(0, 2).toUpperCase() : "U";
 
   return (
@@ -61,12 +59,7 @@ export default function ProfilePage() {
                 <CardTitle className="text-xl">
                   {displayName || "Your Profile"}
                 </CardTitle>
-                <p
-                  className="text-sm text-muted-foreground truncate max-w-xs"
-                  title={principal}
-                >
-                  {principal ? `${principal.slice(0, 20)}...` : "Not connected"}
-                </p>
+                <p className="text-sm text-muted-foreground">{localUsername}</p>
               </div>
             </div>
           </CardHeader>

@@ -6,29 +6,32 @@ export default function AppFooter() {
     typeof window !== "undefined" ? window.location.hostname : "";
 
   return (
-    <footer
-      className="text-white py-10 mt-auto"
-      style={{ backgroundColor: "oklch(0.22 0.05 218)" }}
-    >
-      <div className="container mx-auto px-4">
+    <footer className="mt-auto border-t border-border bg-card">
+      <div className="container mx-auto px-4 py-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <img
-              src="/assets/generated/medi-icon-transparent.dim_200x200.png"
-              alt="MediRemind"
-              className="w-7 h-7"
-            />
-            <span className="font-bold text-lg">MediRemind</span>
+          <div className="flex items-center gap-2.5">
+            <div
+              className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
+              style={{ background: "oklch(0.29 0.13 264)" }}
+            >
+              <span className="text-white font-display font-extrabold text-xs">
+                M+
+              </span>
+            </div>
+            <span className="font-display font-bold text-lg text-foreground">
+              MediRemind
+            </span>
           </div>
-          <p className="text-white/70 text-sm">
+          <p className="text-muted-foreground text-sm">
             © {year}. Built with{" "}
-            <Heart className="inline w-3.5 h-3.5 text-red-400 fill-red-400" />{" "}
+            <Heart className="inline w-3.5 h-3.5 text-red-500 fill-red-500" />{" "}
             using{" "}
             <a
               href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(hostname)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white underline hover:text-white/90"
+              className="underline underline-offset-2 transition-colors"
+              style={{ color: "oklch(0.66 0.12 187)" }}
             >
               caffeine.ai
             </a>

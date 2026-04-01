@@ -1,25 +1,29 @@
-import { createRootRoute, createRoute, redirect } from "@tanstack/react-router";
+import { createRootRoute, createRoute } from "@tanstack/react-router";
 import RootLayout from "./layouts/RootLayout";
 import AIDoctorPage from "./pages/AIDoctorPage";
+import BMICalculatorPage from "./pages/BMICalculatorPage";
 import BookDoctorPage from "./pages/BookDoctorPage";
 import DashboardPage from "./pages/DashboardPage";
 import EmergencyPage from "./pages/EmergencyPage";
+import FoodAnalyzerPage from "./pages/FoodAnalyzerPage";
 import HeartbeatPage from "./pages/HeartbeatPage";
 import HistoryPage from "./pages/HistoryPage";
-import LoginPage from "./pages/LoginPage";
 import MedicationsPage from "./pages/MedicationsPage";
 import MedicineShopPage from "./pages/MedicineShopPage";
+import MoodTrackerPage from "./pages/MoodTrackerPage";
 import ProfilePage from "./pages/ProfilePage";
 import ReportsPage from "./pages/ReportsPage";
+import SleepTrackerPage from "./pages/SleepTrackerPage";
+import SmartWatchPage from "./pages/SmartWatchPage";
+import WaterTrackerPage from "./pages/WaterTrackerPage";
+import WelcomePage from "./pages/WelcomePage";
 
-const rootRoute = createRootRoute({
-  component: RootLayout,
-});
+const rootRoute = createRootRoute({ component: RootLayout });
 
-const loginRoute = createRoute({
+const welcomeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: LoginPage,
+  component: WelcomePage,
 });
 
 const dashboardRoute = createRoute({
@@ -82,8 +86,44 @@ const medicineShopRoute = createRoute({
   component: MedicineShopPage,
 });
 
+const foodAnalyzerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/food-analyzer",
+  component: FoodAnalyzerPage,
+});
+
+const smartWatchRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/smart-watch",
+  component: SmartWatchPage,
+});
+
+const bmiCalculatorRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/bmi-calculator",
+  component: BMICalculatorPage,
+});
+
+const waterTrackerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/water-tracker",
+  component: WaterTrackerPage,
+});
+
+const sleepTrackerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/sleep-tracker",
+  component: SleepTrackerPage,
+});
+
+const moodTrackerRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mood-tracker",
+  component: MoodTrackerPage,
+});
+
 export const routeTree = rootRoute.addChildren([
-  loginRoute,
+  welcomeRoute,
   dashboardRoute,
   medicationsRoute,
   historyRoute,
@@ -94,4 +134,10 @@ export const routeTree = rootRoute.addChildren([
   reportsRoute,
   bookDoctorRoute,
   medicineShopRoute,
+  foodAnalyzerRoute,
+  smartWatchRoute,
+  bmiCalculatorRoute,
+  waterTrackerRoute,
+  sleepTrackerRoute,
+  moodTrackerRoute,
 ]);
